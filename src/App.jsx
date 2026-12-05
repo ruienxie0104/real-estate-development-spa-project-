@@ -1,0 +1,322 @@
+import { useRef, useState } from "react";
+
+const asset = (name) => `${import.meta.env.BASE_URL}assets/${name}.webp`;
+
+const artSizes = {
+  "area-map": [1465, 1465],
+  "chang": [614, 742],
+  "city-transition": [1000, 90],
+  "cloud-house": [634, 622],
+  "collection-dunmu": [634, 922],
+  "collection-dunyang": [634, 922],
+  "collection-guixiang": [634, 922],
+  "developer-art": [727, 904],
+  "developer-street": [1051, 470],
+  "dunan-wordmark": [241, 551],
+  "dunhua-intro": [746, 170],
+  "dunhua-quote": [1017, 177],
+  "dunmu": [634, 623],
+  "dunyang": [634, 623],
+  "food-hall": [634, 622],
+  "forest-villa": [634, 622],
+  "guixiang": [634, 623],
+  "hero-copy": [685, 381],
+  "metro-tower": [960, 640],
+  "opening-verse": [572, 121],
+  "plaque-frame": [776, 257],
+  "plaque-subtitle": [478, 51],
+  "plaque-title": [475, 94],
+  "pure-architecture": [634, 623],
+  "reserve-button": [356, 97],
+  "shen": [611, 716],
+  "songgao": [634, 623],
+  "tanaka": [611, 713],
+  "transit-diagram": [1004, 333],
+  "university": [960, 657],
+  "zhirenai": [634, 623],
+};
+
+function Art({ name, alt = "", className = "", eager = false }) {
+  const [width, height] = artSizes[name];
+  return (
+    <img width={width} height={height} className={className} src={asset(name)} alt={alt}
+      loading={eager ? "eager" : "lazy"} decoding="async" />
+  );
+}
+
+function Landscape({ name, alt, height, priority = false }) {
+  return (
+    <img className="landscape" src={asset(name)}
+      srcSet={`${asset(name + "-small")} 960w, ${asset(name)} 1920w`}
+      sizes="100vw" width="1920" height={height} alt={alt}
+      loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"}
+      decoding="async" />
+  );
+}
+
+const collection = [
+  ["collection-dunmu", "敦睦"],
+  ["collection-guixiang", "璞園貴象"],
+  ["collection-dunyang", "敦仰"],
+];
+
+const team = [
+  {
+    portrait: "shen",
+    name: "沈中怡",
+    studio: "中怡設計",
+    motto: "以國際視野觀照城市，以人的尺度回應空間。",
+    bio: "在於從「人」與「環境」出發，透過尺度、光影、材質、動線與環境關係，建立空間的秩序與情感；保有與土地、城市及生活相連的溫度。",
+    credits: "安永心食館、元利森活莊園、奇妍出雲…等",
+    work: [["food-hall", "安永心食館"], ["forest-villa", "元利森活莊園"], ["cloud-house", "奇妍出雲"]],
+  },
+  {
+    portrait: "chang",
+    name: "張盈智",
+    studio: "築遠工程",
+    motto: "讓看不見的力量，成就看得見的建築之美。",
+    bio: "以「結構設計即是藝術」為信仰的張盈智，他認為安全只是建築的起點，真正的結構美學，是讓力學、材料、空間與建築形式彼此成就。",
+    credits: "碧湖畔、勤美之森、璞園信義、至仁愛、雲門舞集淡水藝術教育園區、敦睦、璞松高、璞園貴象、方念拾山…等。",
+    work: [["dunmu", "敦睦"], ["guixiang", "璞園貴象"], ["songgao", "璞松高"]],
+    reverse: true,
+  },
+  {
+    portrait: "tanaka",
+    name: "田中純夫",
+    studio: "田中建築",
+    motto: "以職人的堅持，守住建築的品質。",
+    bio: "田中純夫，於日本竹中工務店歷練38年，所堅持的，不是「把建築蓋好」而已，而是以日本職人精神、嚴謹工法與第三方獨立查核，把品質落實到每一道工序。",
+    credits: "醇建築、貴象、勤美璞真、至仁愛、敦仰、仰哲…等",
+    work: [["zhirenai", "至仁愛"], ["dunyang", "敦仰"], ["pure-architecture", "醇建築"]],
+  },
+];
+
+function Gallery({ works, builtInLabels = false }) {
+  return (
+    <div className={`gallery${builtInLabels ? " gallery--collection" : ""}`}>
+      {works.map(([name, label]) => (
+        <figure key={name}>
+          <Art name={name} alt={builtInLabels ? label : ""} />
+          {!builtInLabels && <figcaption>{label}</figcaption>}
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+function Hero() {
+  return (
+    <header className="hero">
+      <Landscape name="hero-texture" alt="" height={1082} priority />
+      <h1 className="hero__logo">
+        <Art name="dunan-wordmark" alt="璞永敦安" eager />
+      </h1>
+      <Art name="hero-copy" className="hero__copy-art" eager
+        alt="以「敦」為座標，立足台北正核心，收納整座城市的仰望。以「安」為初心，以璞永之名，築見生活與品味的共鳴。" />
+      <div className="hero__copy-mobile" aria-hidden="true">
+        <p><strong>以「敦」為座標</strong><br />立足台北正核心，收納整座城市的仰望</p>
+        <p><strong>以「安」為初心</strong><br />以璞永之名，築見生活與品味的共鳴</p>
+      </div>
+    </header>
+  );
+}
+
+function District() {
+  return (
+    <section aria-label="敦南區位與生活">
+      <Landscape name="dunhua-street" height={918} alt="敦化南路林蔭大道" />
+      <div className="verse">
+        <Landscape name="sunlight" height={768} alt="" />
+        <Art name="opening-verse" className="verse__text"
+          alt="敦南林蔭裡，繁華安靜了。安和靜巷中，未來輝煌了。" />
+      </div>
+      <div className="plaque">
+        <h2 className="plaque__sign">
+          <Art name="plaque-frame" className="plaque__frame" />
+          <Art name="plaque-title" className="plaque__title" alt="重塑敦南門面" />
+          <Art name="plaque-subtitle" className="plaque__subtitle" alt="見證資產價值的二次躍升" />
+        </h2>
+        <Art name="city-transition" className="plaque__tagline" alt="即將發生的城市蛻變" />
+      </div>
+      <Landscape name="taipei-panorama" height={1080}
+        alt="台北空中全景及璞永敦安與周邊地標位置示意" />
+      <div className="olive-band olive-band--quote">
+        <Art name="dunhua-intro"
+          alt="如果敦化南路是一則傳說，二段，便是這座城市最深沉的底蘊。" />
+      </div>
+      <Landscape name="xinyi-anhe" height={1310} alt="捷運信義安和站月台" />
+      <div className="transit">
+        <h2>這塊大安區門牌最迷人之處<br />在於它的「剛剛好」</h2>
+        <div className="transit__details">
+          <p>坐擁市心雙捷運線<br />擁有貫穿北市時尚與人文的信義線</p>
+          <Art name="transit-diagram"
+            alt="從信義安和站出發，一站台北101，接軌國際時尚。二站大安森林公園，北市綠洲。三站東門永康商圈，人文薈萃。" />
+        </div>
+      </div>
+      <div className="aerial">
+        <Landscape name="dunhua-aerial" height={2053} alt="從高處俯瞰敦化南路二段的林蔭與街廓" />
+        <Art name="dunhua-quote" className="aerial__quote"
+          alt="如果敦化南路是一則傳說，二段，便是這座城市最深沉的底蘊。" />
+      </div>
+      <div className="olive-band olive-band--story">
+        <h3>相較於一段的繁華時尚</h3>
+        <p>敦化南路二段，展現的是一種更冷靜、更深厚的城市影響力。</p>
+      </div>
+      <div className="neighborhood">
+        <div className="neighborhood__row">
+          <Art name="metro-tower" className="neighborhood__photo" alt="遠企大樓" />
+          <p>遠企地標矗立於此，匯聚國際商務、金融巨擘與頂級企業總部。</p>
+        </div>
+        <div className="neighborhood__row neighborhood__row--reverse">
+          <Art name="university" className="neighborhood__photo" alt="國立臺灣大學校園" />
+          <p>林蔭街廓之間，則隱隱藏著台北最講究尺度與隱私的世家名邸。</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Architecture() {
+  return (
+    <section aria-label="建築觀與設計團隊">
+      <div className="developer">
+        <h2 className="developer__art">
+          <Art name="developer-art"
+            alt="璞永建設 璞園團隊，PYCG Group。建築觀。不求做到最大，但要能做到最好。" />
+        </h2>
+        <div className="developer__story">
+          <Art name="developer-street" alt="高樓與林蔭相映的敦南街景" />
+          <p>
+            用心對待每一塊珍貴的土地，尊重每塊土地的靈魂，<br className="desktop-break" />
+            堅持每一棟住宅都是無法複製的限量精品；<br className="desktop-break" />
+            以「蓋好宅而非豪宅」的生活思維，細看每一寸土地的城市紋理，<br className="desktop-break" />
+            探究環境與人文內涵的絕對平衡，打造出讓每個人都能適得其所的幸福美好。
+          </p>
+        </div>
+      </div>
+      <Gallery works={collection} builtInLabels />
+      {team.map(({ portrait, name, studio, motto, bio, credits, work, reverse }) => (
+        <article className="profile" key={portrait}>
+          <div className={`profile__intro profile__intro--${portrait}${reverse ? " profile__intro--reverse" : ""}`}>
+            <Art name={portrait} className="profile__portrait" alt={name} />
+            <div className="profile__text">
+              <h3>{name}<span aria-hidden="true">｜</span>{studio}</h3>
+              <p className="profile__motto">{motto}</p>
+              <p>{bio}</p>
+              <p>代表作品<br />{credits}</p>
+            </div>
+          </div>
+          <Gallery works={work} />
+        </article>
+      ))}
+    </section>
+  );
+}
+
+function MapSection() {
+  const dialog = useRef(null);
+  const description = "璞永敦安區位圖，建案位在安和路二段171巷與181巷之間，鄰近捷運信義安和站及六張犁站。";
+  return (
+    <section className="map" aria-label="璞永敦安區位圖">
+      <button className="map__trigger" type="button" onClick={() => dialog.current.showModal()} aria-label="放大璞永敦安區位圖">
+        <Art name="area-map" alt={description} />
+      </button>
+      <dialog className="map-dialog" ref={dialog} aria-label="璞永敦安區位圖">
+        <form method="dialog" className="dialog-actions">
+          <button type="submit">關閉地圖</button>
+        </form>
+        <div className="map-dialog__image">
+          <Art name="area-map" alt={description} />
+        </div>
+      </dialog>
+    </section>
+  );
+}
+
+function Reservation() {
+  const terms = useRef(null);
+  const [notice, setNotice] = useState("");
+
+  function previewReservation(event) {
+    event.preventDefault();
+    setNotice("表單驗證完成。預覽版尚未連接預約收件系統，您填寫的資料未送出。");
+  }
+
+  return (
+    <section id="reservation" className="reservation" aria-labelledby="reservation-heading">
+      <div className="reservation__inner">
+        <header className="reservation__heading">
+          <p className="reservation__eyebrow" lang="en">Contact information</p>
+          <p className="reservation__display" lang="en">Reservation</p>
+          <h2 id="reservation-heading">預約賞屋</h2>
+          <Art name="dunan-wordmark" className="reservation__logo" />
+        </header>
+        <form className="reservation__form" onSubmit={previewReservation}
+          onInput={() => setNotice("")} method="post">
+          <div className="form-row">
+            <label htmlFor="visitor-name">姓名</label>
+            <input id="visitor-name" name="name" autoComplete="name"
+              placeholder="請輸入您的全名" maxLength={80} pattern={String.raw`.*\S.*`} required />
+          </div>
+          <div className="form-row">
+            <label htmlFor="visitor-phone">手機號碼</label>
+            <input id="visitor-phone" name="phone" type="tel" autoComplete="tel"
+              placeholder="請輸入您的手機號碼" maxLength={20}
+              pattern={String.raw`(?:09|\+886[ ]?9)[0-9]{2}[ \-]?[0-9]{3}[ \-]?[0-9]{3}`}
+              title="請輸入台灣手機號碼，例如 0912 345 678" required />
+          </div>
+          <div className="form-row">
+            <label htmlFor="visitor-message">留言</label>
+            <textarea id="visitor-message" name="message" rows="1"
+              placeholder="想了解的房型、坪數或預約時段" maxLength={1000} />
+          </div>
+          <div className="consent">
+            <input id="consent" type="checkbox" name="consent" required
+              aria-label="本人知悉並同意個資告知事項聲明內容" />
+            <div>
+              <label htmlFor="consent">本人知悉並同意「</label>
+              <button className="consent__terms" type="button" onClick={() => terms.current.showModal()}>
+                個資告知事項聲明
+              </button>
+              <label htmlFor="consent">」內容</label>
+            </div>
+          </div>
+          <div className="reservation__action">
+            <p className="reservation__eyebrow" lang="en">Private viewing · By appointment</p>
+            <button type="submit" className="reservation__submit">
+              <Art name="reserve-button" alt="送出預約" />
+            </button>
+            <p className="reservation__notice" role="status">{notice}</p>
+          </div>
+        </form>
+        <footer className="reservation__footer">
+          <p>建照號碼：北市115建字第0132號</p>
+          <p>不動產經紀人：蘇容萱（115）桃市經字第002158號</p>
+          <p>銷售公司：璞信廣告</p>
+        </footer>
+      </div>
+      <dialog className="terms-dialog" ref={terms} aria-labelledby="terms-heading">
+        <h2 id="terms-heading">個資告知事項聲明</h2>
+        <p>正式聲明尚待建案方提供。此網站目前為預覽版，表單資料僅供在此頁面測試。</p>
+        <form method="dialog" className="dialog-actions">
+          <button type="submit">關閉</button>
+        </form>
+      </dialog>
+    </section>
+  );
+}
+
+export function App() {
+  return (
+    <>
+      <a className="skip-link" href="#reservation">跳至預約賞屋</a>
+      <main>
+        <Hero />
+        <District />
+        <Architecture />
+        <MapSection />
+        <Reservation />
+      </main>
+    </>
+  );
+}
