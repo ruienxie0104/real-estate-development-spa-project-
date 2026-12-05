@@ -1,0 +1,131 @@
+.reading-progress { display: none; }
+
+@keyframes rise-in {
+  from { opacity: .45; translate: 0 .85rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes open-title {
+  from { opacity: 0; clip-path: inset(0 0 100%); translate: 0 .75rem; }
+  to { opacity: 1; clip-path: inset(0); translate: 0 0; }
+}
+
+@keyframes drift-into-room {
+  from { scale: 1.12; }
+  to { scale: 1; }
+}
+
+@keyframes pass-light {
+  0% { opacity: 0; translate: -35% 0; }
+  45% { opacity: 1; }
+  100% { opacity: 0; translate: 42% 0; }
+}
+
+@keyframes extend-route {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+
+@keyframes arrive-stop {
+  from { opacity: 0; scale: .96; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes open-photo {
+  from { opacity: .32; clip-path: inset(7% 66% 7% 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --ease-reveal: cubic-bezier(.22, .72, .2, 1); }
+
+  .reading-progress {
+    display: block;
+    position: fixed;
+    z-index: 4;
+    inset: 0 0 auto;
+    height: 2px;
+    pointer-events: none;
+    background: var(--gold);
+    scale: var(--reading-progress, 0) 1;
+    transform-origin: left;
+  }
+
+  .hero, .scene { overflow: hidden; }
+  .hero .landscape {
+    transform-origin: 63% 42%;
+    animation: drift-into-room 3.2s cubic-bezier(.22, .56, .23, 1) backwards;
+  }
+  .hero::after, .reservation__submit::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(112deg, transparent 22%, #f6d7a63d 50%, transparent 76%);
+  }
+  .hero::after {
+    z-index: 1;
+    animation: pass-light 3.4s ease-in-out .16s;
+  }
+  .hero__logo, .hero__copy-art, .hero__copy-mobile { z-index: 2; }
+  .hero__logo { animation: open-title 1.45s var(--ease-reveal) .16s backwards; }
+  .hero__copy-mobile p { animation: rise-in 1.1s var(--ease-reveal) .52s backwards; }
+  .hero__copy-mobile p + p { animation-delay: .81s; }
+
+  .scene > .landscape {
+    --scene-travel: clamp(5px, 1.55vw, 27px);
+    --scene-zoom: 1.096;
+    scale: var(--scene-zoom);
+    translate: 0 calc(var(--scene-offset, 0) * var(--scene-travel));
+  }
+  .scene--panorama > .landscape {
+    --scene-travel: clamp(3px, .72vw, 13px);
+    --scene-zoom: 1.048;
+  }
+
+  [data-reveal="rise"].is-revealed { animation: rise-in .92s var(--ease-reveal) backwards; }
+  .plaque__sign.is-revealed { animation: open-title 1.25s var(--ease-reveal) backwards; }
+
+  .transit-route.is-revealed .transit-route__rail {
+    transform-origin: left;
+    animation: extend-route 1.55s linear backwards;
+  }
+  .transit-route.is-revealed .transit-route__stop {
+    transform-origin: 50% 40.54%;
+    animation: arrive-stop .62s var(--ease-reveal) .24s backwards;
+  }
+  .transit-route.is-revealed .transit-route__stop:nth-of-type(3) { animation-delay: .76s; }
+  .transit-route.is-revealed .transit-route__stop:nth-of-type(4) { animation-delay: 1.31s; }
+
+  .gallery figure { overflow: hidden; }
+  .gallery.is-revealed img { animation: open-photo 1.12s var(--ease-reveal) backwards; }
+  .gallery.is-revealed figure:nth-child(2) img { animation-delay: .17s; }
+  .gallery.is-revealed figure:nth-child(3) img { animation-delay: .34s; }
+
+  dialog[open] { animation: rise-in .26s ease-out backwards; }
+  .reservation__submit {
+    position: relative;
+    overflow: hidden;
+    transition: filter .25s ease, translate .25s ease;
+  }
+  .reservation__submit:is(:hover, :focus-visible) { translate: 0 -.15rem; }
+  .reservation__action.is-revealed .reservation__submit::after {
+    background: linear-gradient(112deg, transparent 18%, #fff0cb9e 50%, transparent 79%);
+    animation: pass-light 1.65s ease-in-out .22s;
+  }
+}
+
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .hero__copy-art { animation: open-title 1.65s var(--ease-reveal) .57s backwards; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .gallery img {
+    transform-origin: center bottom;
+    transition: scale .7s var(--ease-reveal);
+  }
+  .gallery figure:hover img { scale: 1.045; }
+  .map__trigger { transition: box-shadow .3s ease; }
+  .map__trigger:hover { box-shadow: 0 .7rem 1.8rem #14180855; }
+}
