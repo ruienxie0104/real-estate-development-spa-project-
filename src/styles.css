@@ -403,6 +403,49 @@ dialog::backdrop { background: #17190fd9; }
 .terms-dialog h2 { font-size: 1.25rem; }
 .terms-dialog p { margin-block: .8rem 1.3rem; line-height: 1.7; }
 
+@keyframes rise-in {
+  from { opacity: .45; translate: 0 .85rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes hero-pan {
+  from { scale: 1.065; }
+  to { scale: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero { overflow: clip; }
+  .hero .landscape {
+    transform-origin: 65% 44%;
+    animation: hero-pan 2.4s cubic-bezier(.2, .65, .25, 1) both;
+  }
+  .hero__logo, .hero__copy-art, .hero__copy-mobile p {
+    animation: rise-in 1.05s cubic-bezier(.22, .72, .22, 1) both;
+  }
+  .hero__logo { animation-delay: .12s; }
+  .hero__copy-art, .hero__copy-mobile p:first-child { animation-delay: .35s; }
+  .hero__copy-mobile p:last-child { animation-delay: .51s; }
+
+  [data-reveal].is-revealed {
+    animation: rise-in .82s cubic-bezier(.22, .72, .22, 1) both;
+  }
+
+  dialog[open] { animation: rise-in .26s ease-out both; }
+  .reservation__submit { transition: filter .25s ease, translate .25s ease; }
+  .reservation__submit:is(:hover, :focus-visible) { translate: 0 -.15rem; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .gallery figure { overflow: clip; }
+  .gallery img {
+    transform-origin: center bottom;
+    transition: scale .65s cubic-bezier(.22, .72, .22, 1);
+  }
+  .gallery figure:hover img { scale: 1.035; }
+  .map__trigger { transition: box-shadow .3s ease; }
+  .map__trigger:hover { box-shadow: 0 .7rem 1.8rem #14180855; }
+}
+
 @media (max-width: 760px) {
   .hero { height: clamp(28rem, 119vw, 39rem); }
   .hero .landscape { height: 100%; object-fit: cover; object-position: 58% center; }

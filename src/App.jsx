@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const asset = (name) => `${import.meta.env.BASE_URL}assets/${name}.webp`;
 
@@ -36,10 +36,11 @@ const artSizes = {
   "zhirenai": [634, 623],
 };
 
-function Art({ name, alt = "", className = "", eager = false }) {
+function Art({ name, alt = "", className = "", eager = false, reveal = false }) {
   const [width, height] = artSizes[name];
   return (
     <img width={width} height={height} className={className} src={asset(name)} alt={alt}
+      data-reveal={reveal ? "" : undefined}
       loading={eager ? "eager" : "lazy"} decoding="async" />
   );
 }
@@ -127,27 +128,27 @@ function District() {
       <Landscape name="dunhua-street" height={918} alt="敦化南路林蔭大道" />
       <div className="verse">
         <Landscape name="sunlight" height={768} alt="" />
-        <Art name="opening-verse" className="verse__text"
+        <Art name="opening-verse" className="verse__text" reveal
           alt="敦南林蔭裡，繁華安靜了。安和靜巷中，未來輝煌了。" />
       </div>
       <div className="plaque">
-        <h2 className="plaque__sign">
+        <h2 className="plaque__sign" data-reveal>
           <Art name="plaque-frame" className="plaque__frame" />
           <Art name="plaque-title" className="plaque__title" alt="重塑敦南門面" />
           <Art name="plaque-subtitle" className="plaque__subtitle" alt="見證資產價值的二次躍升" />
         </h2>
-        <Art name="city-transition" className="plaque__tagline" alt="即將發生的城市蛻變" />
+        <Art name="city-transition" className="plaque__tagline" alt="即將發生的城市蛻變" reveal />
       </div>
       <Landscape name="taipei-panorama" height={1080}
         alt="台北空中全景及璞永敦安與周邊地標位置示意" />
       <div className="olive-band olive-band--quote">
-        <Art name="dunhua-intro"
+        <Art name="dunhua-intro" reveal
           alt="如果敦化南路是一則傳說，二段，便是這座城市最深沉的底蘊。" />
       </div>
       <Landscape name="xinyi-anhe" height={1310} alt="捷運信義安和站月台" />
       <div className="transit">
-        <h2>這塊大安區門牌最迷人之處<br />在於它的「剛剛好」</h2>
-        <div className="transit__details">
+        <h2 data-reveal>這塊大安區門牌最迷人之處<br />在於它的「剛剛好」</h2>
+        <div className="transit__details" data-reveal>
           <p>坐擁市心雙捷運線<br />擁有貫穿北市時尚與人文的信義線</p>
           <Art name="transit-diagram"
             alt="從信義安和站出發，一站台北101，接軌國際時尚。二站大安森林公園，北市綠洲。三站東門永康商圈，人文薈萃。" />
@@ -155,7 +156,7 @@ function District() {
       </div>
       <div className="aerial">
         <Landscape name="dunhua-aerial" height={2053} alt="從高處俯瞰敦化南路二段的林蔭與街廓" />
-        <Art name="dunhua-quote" className="aerial__quote"
+        <Art name="dunhua-quote" className="aerial__quote" reveal
           alt="如果敦化南路是一則傳說，二段，便是這座城市最深沉的底蘊。" />
       </div>
       <div className="olive-band olive-band--story">
@@ -165,11 +166,11 @@ function District() {
       <div className="neighborhood">
         <div className="neighborhood__row">
           <Art name="metro-tower" className="neighborhood__photo" alt="遠企大樓" />
-          <p>遠企地標矗立於此，匯聚國際商務、金融巨擘與頂級企業總部。</p>
+          <p data-reveal>遠企地標矗立於此，匯聚國際商務、金融巨擘與頂級企業總部。</p>
         </div>
         <div className="neighborhood__row neighborhood__row--reverse">
           <Art name="university" className="neighborhood__photo" alt="國立臺灣大學校園" />
-          <p>林蔭街廓之間，則隱隱藏著台北最講究尺度與隱私的世家名邸。</p>
+          <p data-reveal>林蔭街廓之間，則隱隱藏著台北最講究尺度與隱私的世家名邸。</p>
         </div>
       </div>
     </section>
@@ -186,7 +187,7 @@ function Architecture() {
         </h2>
         <div className="developer__story">
           <Art name="developer-street" alt="高樓與林蔭相映的敦南街景" />
-          <p>
+          <p data-reveal>
             用心對待每一塊珍貴的土地，尊重每塊土地的靈魂，<br className="desktop-break" />
             堅持每一棟住宅都是無法複製的限量精品；<br className="desktop-break" />
             以「蓋好宅而非豪宅」的生活思維，細看每一寸土地的城市紋理，<br className="desktop-break" />
@@ -198,8 +199,8 @@ function Architecture() {
       {team.map(({ portrait, name, studio, motto, bio, credits, work, reverse }) => (
         <article className="profile" key={portrait}>
           <div className={`profile__intro profile__intro--${portrait}${reverse ? " profile__intro--reverse" : ""}`}>
-            <Art name={portrait} className="profile__portrait" alt={name} />
-            <div className="profile__text">
+            <Art name={portrait} className="profile__portrait" alt={name} reveal />
+            <div className="profile__text" data-reveal>
               <h3>{name}<span aria-hidden="true">｜</span>{studio}</h3>
               <p className="profile__motto">{motto}</p>
               <p>{bio}</p>
@@ -245,7 +246,7 @@ function Reservation() {
   return (
     <section id="reservation" className="reservation" aria-labelledby="reservation-heading">
       <div className="reservation__inner">
-        <header className="reservation__heading">
+        <header className="reservation__heading" data-reveal>
           <p className="reservation__eyebrow" lang="en">Contact information</p>
           <p className="reservation__display" lang="en">Reservation</p>
           <h2 id="reservation-heading">預約賞屋</h2>
@@ -307,10 +308,29 @@ function Reservation() {
 }
 
 export function App() {
+  const main = useRef(null);
+
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        target.classList.add("is-revealed");
+        observer.unobserve(target);
+      }
+    }, { rootMargin: "0px 0px 36px" });
+
+    for (const element of main.current.querySelectorAll("[data-reveal]")) {
+      observer.observe(element);
+    }
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
       <a className="skip-link" href="#reservation">跳至預約賞屋</a>
-      <main>
+      <main ref={main}>
         <Hero />
         <District />
         <Architecture />
