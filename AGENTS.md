@@ -11,3 +11,5 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 Motion should reflect this development’s visual identity. Use the Dunhua tree canopy, quiet Anhe lanes, olive-and-gold palette, and architectural photography to guide pacing and transitions. Respect reduced-motion preferences.
 
 Use transparent team portraits. Alternate portrait placement left, right, left on both desktop and mobile. Keep long biographies full-width on mobile.
+
+Behind each desktop team portrait, use a separate gold ellipse matching the source artwork.

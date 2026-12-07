@@ -218,7 +218,9 @@ function Architecture() {
       {team.map(({ portrait, name, studio, motto, bio, credits, work, reverse }, index) => (
         <article className="profile" id={index === 0 ? "team" : undefined} key={portrait}>
           <div className={`profile__intro${reverse ? " profile__intro--reverse" : ""}`}>
-            <Art name={portrait} className="profile__portrait" alt={name} reveal />
+            <div className={`profile__visual profile__visual--${portrait}`} data-reveal="rise">
+              <Art name={portrait} className="profile__portrait" alt={name} />
+            </div>
             <div className="profile__text">
               <header className="profile__heading" data-reveal="rise">
                 <h3>{name}<span className="profile__separator" aria-hidden="true">｜</span><span className="profile__studio">{studio}</span></h3>
