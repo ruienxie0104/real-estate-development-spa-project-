@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { usePageMotion } from "./usePageMotion.js";
 
 const asset = (name) => `${import.meta.env.BASE_URL}assets/${name}.webp`;
@@ -334,6 +334,12 @@ export function App() {
   const main = useRef(null);
   const progress = useRef(null);
   usePageMotion(main, progress);
+
+  useLayoutEffect(() => {
+    if (window.location.hash === "#team") {
+      main.current.querySelector("#team")?.scrollIntoView();
+    }
+  }, []);
 
   return (
     <>
