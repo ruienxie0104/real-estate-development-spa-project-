@@ -70,7 +70,7 @@ const team = [
     portrait: "shen-cutout",
     name: "沈中怡",
     studio: "中怡設計",
-    motto: "以國際視野觀照城市，以人的尺度回應空間。",
+    motto: ["以國際視野觀照城市，", "以人的尺度回應空間。"],
     bio: "在於從「人」與「環境」出發，透過尺度、光影、材質、動線與環境關係，建立空間的秩序與情感；保有與土地、城市及生活相連的溫度。",
     credits: "安永心食館、元利森活莊園、奇妍出雲…等",
     work: [["food-hall", "安永心食館"], ["forest-villa", "元利森活莊園"], ["cloud-house", "奇妍出雲"]],
@@ -79,7 +79,7 @@ const team = [
     portrait: "chang-cutout",
     name: "張盈智",
     studio: "築遠工程",
-    motto: "讓看不見的力量，成就看得見的建築之美。",
+    motto: ["讓看不見的力量，", "成就看得見的建築之美。"],
     bio: "以「結構設計即是藝術」為信仰的張盈智，他認為安全只是建築的起點，真正的結構美學，是讓力學、材料、空間與建築形式彼此成就。",
     credits: "碧湖畔、勤美之森、璞園信義、至仁愛、雲門舞集淡水藝術教育園區、敦睦、璞松高、璞園貴象、方念拾山…等。",
     work: [["dunmu", "敦睦"], ["guixiang", "璞園貴象"], ["songgao", "璞松高"]],
@@ -89,7 +89,7 @@ const team = [
     portrait: "tanaka-cutout",
     name: "田中純夫",
     studio: "田中建築",
-    motto: "以職人的堅持，守住建築的品質。",
+    motto: ["以職人的堅持，", "守住建築的品質。"],
     bio: "田中純夫，於日本竹中工務店歷練38年，所堅持的，不是「把建築蓋好」而已，而是以日本職人精神、嚴謹工法與第三方獨立查核，把品質落實到每一道工序。",
     credits: "醇建築、貴象、勤美璞真、至仁愛、敦仰、仰哲…等",
     work: [["zhirenai", "至仁愛"], ["dunyang", "敦仰"], ["pure-architecture", "醇建築"]],
@@ -224,7 +224,7 @@ function Architecture() {
             <div className="profile__text">
               <header className="profile__heading" data-reveal="rise">
                 <h3>{name}<span className="profile__separator" aria-hidden="true">｜</span><span className="profile__studio">{studio}</span></h3>
-                <p className="profile__motto">{motto}</p>
+                <p className="profile__motto">{motto[0]}<br className="profile__motto-break" />{motto[1]}</p>
               </header>
               <div className="profile__details" data-reveal="rise">
                 <p>{bio}</p>

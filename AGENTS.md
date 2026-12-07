@@ -12,4 +12,4 @@ Motion should reflect this development’s visual identity. Use the Dunhua tree 
 
 Use transparent team portraits. Alternate portrait placement left, right, left on both desktop and mobile. Keep long biographies full-width on mobile.
 
-Behind each desktop team portrait, use a separate gold ellipse matching the source artwork.
+Behind each team portrait, use a separate gold ellipse matching the source artwork on desktop and mobile. On mobile, align each portrait with its heading and separate the full-width biography with a thin divider.
