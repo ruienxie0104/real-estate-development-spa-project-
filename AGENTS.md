@@ -9,3 +9,5 @@ When implementing from a selected generated mock, treat that image as the source
 Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts/prepare-sites-build.mjs`, and `tests/sites-worker.test.mjs` intact so the same local prototype can be handed to Sites. Before a Sites handoff, run `npm run build` and `npm run test:sites`; the build must leave `dist/client/index.html`, `dist/server/index.js`, and `dist/.openai/hosting.json`.
 
 Motion should reflect this development’s visual identity. Use the Dunhua tree canopy, quiet Anhe lanes, olive-and-gold palette, and architectural photography to guide pacing and transitions. Respect reduced-motion preferences.
+
+Use transparent team portraits. Alternate portrait placement left, right, left on both desktop and mobile. Keep long biographies full-width on mobile.

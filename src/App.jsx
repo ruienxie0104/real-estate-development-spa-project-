@@ -5,7 +5,7 @@ const asset = (name) => `${import.meta.env.BASE_URL}assets/${name}.webp`;
 
 const artSizes = {
   "area-map": [1465, 1465],
-  "chang": [614, 742],
+  "chang-cutout": [409, 736],
   "city-transition": [1000, 90],
   "cloud-house": [634, 622],
   "collection-dunmu": [634, 922],
@@ -29,9 +29,9 @@ const artSizes = {
   "plaque-title": [475, 94],
   "pure-architecture": [634, 623],
   "reserve-button": [356, 97],
-  "shen": [611, 716],
+  "shen-cutout": [450, 713],
   "songgao": [634, 623],
-  "tanaka": [611, 713],
+  "tanaka-cutout": [428, 705],
   "transit-rail": [1004, 3],
   "transit-stop-1": [306, 333],
   "transit-stop-2": [306, 333],
@@ -67,7 +67,7 @@ const collection = [
 
 const team = [
   {
-    portrait: "shen",
+    portrait: "shen-cutout",
     name: "沈中怡",
     studio: "中怡設計",
     motto: "以國際視野觀照城市，以人的尺度回應空間。",
@@ -76,7 +76,7 @@ const team = [
     work: [["food-hall", "安永心食館"], ["forest-villa", "元利森活莊園"], ["cloud-house", "奇妍出雲"]],
   },
   {
-    portrait: "chang",
+    portrait: "chang-cutout",
     name: "張盈智",
     studio: "築遠工程",
     motto: "讓看不見的力量，成就看得見的建築之美。",
@@ -86,7 +86,7 @@ const team = [
     reverse: true,
   },
   {
-    portrait: "tanaka",
+    portrait: "tanaka-cutout",
     name: "田中純夫",
     studio: "田中建築",
     motto: "以職人的堅持，守住建築的品質。",
@@ -215,15 +215,19 @@ function Architecture() {
         </div>
       </div>
       <Gallery works={collection} builtInLabels />
-      {team.map(({ portrait, name, studio, motto, bio, credits, work, reverse }) => (
-        <article className="profile" key={portrait}>
-          <div className={`profile__intro profile__intro--${portrait}${reverse ? " profile__intro--reverse" : ""}`}>
+      {team.map(({ portrait, name, studio, motto, bio, credits, work, reverse }, index) => (
+        <article className="profile" id={index === 0 ? "team" : undefined} key={portrait}>
+          <div className={`profile__intro${reverse ? " profile__intro--reverse" : ""}`}>
             <Art name={portrait} className="profile__portrait" alt={name} reveal />
-            <div className="profile__text" data-reveal="rise">
-              <h3>{name}<span aria-hidden="true">｜</span>{studio}</h3>
-              <p className="profile__motto">{motto}</p>
-              <p>{bio}</p>
-              <p>代表作品<br />{credits}</p>
+            <div className="profile__text">
+              <header className="profile__heading" data-reveal="rise">
+                <h3>{name}<span className="profile__separator" aria-hidden="true">｜</span><span className="profile__studio">{studio}</span></h3>
+                <p className="profile__motto">{motto}</p>
+              </header>
+              <div className="profile__details" data-reveal="rise">
+                <p>{bio}</p>
+                <p>代表作品<br />{credits}</p>
+              </div>
             </div>
           </div>
           <Gallery works={work} />
