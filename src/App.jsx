@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { reservationEndpoint, sendReservation } from "./reservation.js";
 import { usePageMotion } from "./usePageMotion.js";
 
 const asset = (name) => `${import.meta.env.BASE_URL}assets/${name}.webp`;
@@ -261,11 +262,51 @@ function MapSection() {
 
 function Reservation() {
   const terms = useRef(null);
+  const requestId = useRef(null);
+  const inFlight = useRef(false);
   const [notice, setNotice] = useState("");
+  const [sending, setSending] = useState(false);
 
-  function previewReservation(event) {
+  function resetNotice() {
+    if (inFlight.current) return;
+    requestId.current = null;
+    setNotice("");
+  }
+
+  async function submitReservation(event) {
     event.preventDefault();
-    setNotice("表單驗證完成。預覽版尚未連接預約收件系統，您填寫的資料未送出。");
+    if (inFlight.current) return;
+    if (!reservationEndpoint) {
+      setNotice("預約收件尚未啟用，您填寫的資料未送出。");
+      return;
+    }
+
+    const form = event.currentTarget;
+    const fields = new FormData(form);
+    inFlight.current = true;
+    setSending(true);
+    setNotice("正在送出預約…");
+
+    try {
+      requestId.current ??= crypto.randomUUID();
+      const result = await sendReservation(fields, requestId.current);
+      if (result.ok) {
+        form.reset();
+        requestId.current = null;
+        setNotice("預約已送出，建案聯絡窗口將與您聯繫。");
+      } else if (result.code === "invalid") {
+        setNotice("請確認姓名、手機號碼及同意欄位後再次送出。");
+      } else if (result.code === "busy") {
+        setNotice("預約收件暫時忙碌，請稍後再次送出。您填寫的資料仍保留在表單。");
+      } else {
+        setNotice("預約暫時無法送出。您填寫的資料仍保留在表單，請稍後重試。");
+      }
+    } catch {
+      setNotice("目前無法確認預約是否送達。您填寫的資料仍保留在表單，請稍後重試。");
+    } finally {
+      inFlight.current = false;
+      setSending(false);
+    }
   }
 
   return (
@@ -277,27 +318,30 @@ function Reservation() {
           <h2 id="reservation-heading">預約賞屋</h2>
           <Art name="dunan-wordmark" className="reservation__logo" />
         </header>
-        <form className="reservation__form" onSubmit={previewReservation}
-          onInput={() => setNotice("")} method="post">
+        <form className="reservation__form" onSubmit={submitReservation}
+          onInput={resetNotice} method="post">
+          <div hidden aria-hidden="true">
+            <input name="company_website" tabIndex={-1} autoComplete="off" />
+          </div>
           <div className="form-row">
             <label htmlFor="visitor-name">姓名</label>
             <input id="visitor-name" name="name" autoComplete="name"
-              placeholder="請輸入您的全名" maxLength={80} pattern={String.raw`.*\S.*`} required />
+              placeholder="請輸入您的全名" maxLength={80} pattern={String.raw`.*\S.*`} readOnly={sending} required />
           </div>
           <div className="form-row">
             <label htmlFor="visitor-phone">手機號碼</label>
             <input id="visitor-phone" name="phone" type="tel" autoComplete="tel"
               placeholder="請輸入您的手機號碼" maxLength={20}
               pattern={String.raw`(?:09|\+886[ ]?9)[0-9]{2}[ \-]?[0-9]{3}[ \-]?[0-9]{3}`}
-              title="請輸入台灣手機號碼，例如 0912 345 678" required />
+              title="請輸入台灣手機號碼，例如 0912 345 678" readOnly={sending} required />
           </div>
           <div className="form-row">
             <label htmlFor="visitor-message">留言</label>
             <textarea id="visitor-message" name="message" rows="1"
-              placeholder="想了解的房型、坪數或預約時段" maxLength={1000} />
+              placeholder="想了解的房型、坪數或預約時段" maxLength={1000} readOnly={sending} />
           </div>
           <div className="consent">
-            <input id="consent" type="checkbox" name="consent" required
+            <input id="consent" type="checkbox" name="consent" disabled={sending} required
               aria-label="本人知悉並同意個資告知事項聲明內容" />
             <div>
               <label htmlFor="consent">本人知悉並同意「</label>
@@ -309,7 +353,7 @@ function Reservation() {
           </div>
           <div className="reservation__action" data-reveal="booking">
             <p className="reservation__eyebrow" lang="en">Private viewing · By appointment</p>
-            <button type="submit" className="reservation__submit">
+            <button type="submit" className="reservation__submit" disabled={sending}>
               <Art name="reserve-button" alt="送出預約" />
             </button>
             <p className="reservation__notice" role="status">{notice}</p>
@@ -323,7 +367,9 @@ function Reservation() {
       </div>
       <dialog className="terms-dialog" ref={terms} aria-labelledby="terms-heading">
         <h2 id="terms-heading">個資告知事項聲明</h2>
-        <p>正式聲明尚待建案方提供。此網站目前為預覽版，表單資料僅供在此頁面測試。</p>
+        <p>{reservationEndpoint
+          ? "您填寫的姓名、手機號碼與留言會以電子郵件傳給建案聯絡窗口，用於安排賞屋及回覆預約詢問。"
+          : "正式聲明尚待建案方提供。此網站目前為預覽版，表單資料僅供在此頁面測試。"}</p>
         <form method="dialog" className="dialog-actions">
           <button type="submit">關閉</button>
         </form>

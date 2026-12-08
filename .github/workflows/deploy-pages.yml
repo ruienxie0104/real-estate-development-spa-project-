@@ -36,6 +36,7 @@ jobs:
       - name: Build the static site
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          VITE_RESERVATION_ENDPOINT: ${{ vars.RESERVATION_ENDPOINT || 'https://script.google.com/macros/s/AKfycbxH2u5AKL2Rk1z98v2eTAvo0blQFo340pvT-6C1QSQ1yfbSr2g7gD0CF-Wb7FEnFpZb/exec' }}
         run: npm run build:pages -- --base "${PAGES_BASE_PATH%/}/"
       - name: Upload the site
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
