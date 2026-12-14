@@ -16,18 +16,6 @@
   100% { opacity: 0; translate: 42% 0; }
 }
 
-@keyframes shift-texture-light {
-  from { opacity: .36; transform: translate(12%, 7%) rotate(5deg); }
-  to { opacity: .88; transform: translate(-22%, -8%) rotate(-7deg); }
-}
-
-@keyframes sweep-canopy-light {
-  0% { opacity: .18; transform: translate(-36%, -14%) rotate(-9deg); }
-  24% { opacity: .88; }
-  61% { opacity: .78; }
-  84%, 100% { opacity: 0; transform: translate(40%, 17%) rotate(10deg); }
-}
-
 @keyframes extend-route {
   from { scale: 0 1; }
   to { scale: 1 1; }
@@ -76,7 +64,7 @@
 
   .hero, .scene { overflow: hidden; }
   .hero { isolation: isolate; }
-  .hero::before, .hero::after, .reservation__submit::after {
+  .hero::after, .reservation__submit::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -84,24 +72,10 @@
     opacity: 0;
     background: linear-gradient(112deg, transparent 22%, #f6d7a63d 50%, transparent 76%);
   }
-  .hero::before, .hero::after {
-    z-index: 1;
-  }
-  .hero::before {
-    inset: -6% -14%;
-    mix-blend-mode: screen;
-    background:
-      radial-gradient(ellipse 27% 31% at 46% 35%, #ffe5a891 0%, #e9bd633b 43%, transparent 100%),
-      radial-gradient(ellipse 14% 41% at 62% 39%, #eecb7b57 0%, transparent 100%);
-    animation: sweep-canopy-light 7.8s cubic-bezier(.35, .12, .38, .95) -2s infinite;
-  }
   .hero::after {
-    mix-blend-mode: soft-light;
-    transform-origin: 67% 67%;
-    background:
-      radial-gradient(ellipse 25% 39% at 69% 63%, #fff0b8e6 0%, #dfba7066 49%, transparent 100%),
-      radial-gradient(ellipse 22% 38% at 81% 46%, #12160dbb 0%, transparent 100%);
-    animation: shift-texture-light 6.2s ease-in-out -2.4s infinite alternate-reverse;
+    z-index: 1;
+    background: linear-gradient(110deg, transparent 25%, #ffebbf1a 39%, #ffe0a475 50%, #fae5c329 59%, transparent 72%);
+    animation: pass-light 2.4s ease-in-out .18s;
   }
   .hero__logo, .hero__copy-art, .hero__copy-mobile { z-index: 2; }
   .hero__logo { animation: open-title 1.45s var(--ease-reveal) .16s backwards; }

@@ -15,4 +15,4 @@ Use transparent team portraits. Alternate portrait placement left, right, left o
 Behind each team portrait, use a separate gold ellipse matching the source artwork on desktop and mobile. On mobile, align each portrait with its heading and separate the full-width biography with a thin divider.
 
 Use more visible motion beats across the opening, landscapes, portraits, and galleries while keeping the approved layout and existing artwork.
-Keep the opening image static in its original framing. Use separate light and shadow layers for the continuous warm sweep on mobile.
+Keep the opening image static in its original framing. Sweep warm light across it once when the page opens.
