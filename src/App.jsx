@@ -385,15 +385,22 @@ const contactItems = [
   { icon: "facebook", label: "Facebook", href: "https://www.facebook.com/profile.php?id=61594538556893" },
 ];
 
+const contactIconPaths = {
+  mail: "M3.5 5h17c1.1 0 2 .9 2 2v.6L12 14 1.5 7.6V7c0-1.1.9-2 2-2Zm-2 4.8 10 6.1a1 1 0 0 0 1 0l10-6.1V17c0 1.1-.9 2-2 2h-17a2 2 0 0 1-2-2V9.8Z",
+  map: "M12 1.8a7.6 7.6 0 0 0-7.6 7.6c0 4.4 4.4 9.8 6.8 12.4a1.1 1.1 0 0 0 1.6 0c2.4-2.6 6.8-8 6.8-12.4A7.6 7.6 0 0 0 12 1.8Zm0 10.4a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8Z",
+  phone: "M5.2 2.4c.5-.4 1.2-.3 1.6.2l3.1 4a1.3 1.3 0 0 1-.1 1.7l-1.6 1.6a15 15 0 0 0 5.9 5.9l1.6-1.6a1.3 1.3 0 0 1 1.7-.1l4 3.1c.5.4.6 1.1.2 1.6l-1.4 1.8c-1 1.3-2.5 1.5-4 1.1A20.1 20.1 0 0 1 2.3 7.8c-.4-1.5-.2-3 1.1-4l1.8-1.4Z",
+  facebook: "M14.1 22v-9h3l.5-3.5h-3.5V7.3c0-1 .3-1.7 1.8-1.7h1.9V2.4c-.3-.1-1.5-.2-2.8-.2-2.8 0-4.7 1.7-4.7 4.8v2.5H7.2V13h3.1v9h3.8Z",
+};
+
 function ContactBar() {
   return (
     <nav className="contact-bar" aria-label="聯絡資訊">
       {contactItems.map(({ icon, label, href }) => {
         const content = (
           <>
-            <span className={`contact-bar__icon contact-bar__icon--${icon}`} aria-hidden="true">
-              {icon === "phone" ? "☎︎" : icon === "facebook" ? "f" : ""}
-            </span>
+            <svg className="contact-bar__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fillRule="evenodd" d={contactIconPaths[icon]} />
+            </svg>
             <span className="contact-bar__label">{label}</span>
           </>
         );

@@ -621,59 +621,27 @@ dialog::backdrop { background: #17190fd9; }
   visibility: hidden;
 }
 .contact-bar__item:is(:hover, :focus-visible) .contact-bar__label { visibility: visible; }
-.contact-bar__icon { display: grid; place-items: center; width: 24px; height: 24px; }
-.contact-bar__icon--mail::before {
-  content: "";
-  width: 17px;
-  height: 12px;
-  border: 1.5px solid;
-  border-radius: 2px;
-}
-.contact-bar__icon--mail::after {
-  content: "";
-  position: absolute;
-  margin-top: -5px;
-  width: 8px;
-  height: 8px;
-  border-right: 1.5px solid;
-  border-bottom: 1.5px solid;
-  rotate: 45deg;
-}
-.contact-bar__icon--map::before {
-  content: "";
-  width: 12px;
-  height: 12px;
-  margin-top: -4px;
-  border: 1.5px solid;
-  border-radius: 50% 50% 50% 0;
-  rotate: -45deg;
-}
-.contact-bar__icon--map::after {
-  content: "";
-  position: absolute;
-  margin-top: -4px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: currentColor;
-}
-.contact-bar__icon--phone { font: 23px/1 Arial, sans-serif; }
-.contact-bar__icon--facebook { font: bold 24px/1 Arial, sans-serif; }
+.contact-bar__icon { display: block; width: 25px; height: 25px; fill: currentColor; }
 
 @media (min-width: 761px) {
   .contact-bar {
-    right: 10px;
-    bottom: 16px;
-    gap: 8px;
+    right: 16px;
+    bottom: 18px;
+    gap: 10px;
     padding: 0;
     border: 0;
     background: transparent;
     box-shadow: none;
   }
   .contact-bar__item {
+    width: 58px;
+    height: 58px;
+    border: 1px solid #e3c89560;
     border-radius: 50%;
-    background: #38482cbd;
+    background: #293922ed;
+    box-shadow: 0 3px 12px #14210c42;
   }
+  .contact-bar__icon { width: 31px; height: 31px; }
   .contact-bar__item:disabled { color: var(--cream); }
 }
 
