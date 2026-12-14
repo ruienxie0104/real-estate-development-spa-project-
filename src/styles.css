@@ -574,3 +574,118 @@ dialog::backdrop { background: #17190fd9; }
   .reservation__submit { margin-top: 1.15rem; }
   .reservation__footer { margin-top: 2.5rem; font-size: .72rem; letter-spacing: .03em; }
 }
+
+.contact-bar {
+  position: fixed;
+  z-index: 4;
+  right: 12px;
+  bottom: 16%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid #d5b38175;
+  border-radius: 12px;
+  background: #262e1b;
+  color: var(--cream);
+  box-shadow: 0 3px 14px #18201445;
+}
+.contact-bar__item {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  font: inherit;
+}
+.contact-bar__item:is(:hover, :focus-visible):not(:disabled) { background: #536036; }
+.contact-bar__item:disabled { color: #c9c6b5; cursor: default; }
+.contact-bar__label {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  translate: 0 -50%;
+  padding: .3rem .55rem;
+  border-radius: 4px;
+  background: #262e1b;
+  color: var(--cream);
+  font-size: .75rem;
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+}
+.contact-bar__item:is(:hover, :focus-visible) .contact-bar__label { visibility: visible; }
+.contact-bar__icon { display: grid; place-items: center; width: 24px; height: 24px; }
+.contact-bar__icon--mail::before {
+  content: "";
+  width: 17px;
+  height: 12px;
+  border: 1.5px solid;
+  border-radius: 2px;
+}
+.contact-bar__icon--mail::after {
+  content: "";
+  position: absolute;
+  margin-top: -5px;
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  rotate: 45deg;
+}
+.contact-bar__icon--map::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border: 1.5px solid;
+  border-radius: 50% 50% 50% 0;
+  rotate: -45deg;
+}
+.contact-bar__icon--map::after {
+  content: "";
+  position: absolute;
+  margin-top: -4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.contact-bar__icon--phone { font: 23px/1 Arial, sans-serif; }
+.contact-bar__icon--facebook { font: bold 24px/1 Arial, sans-serif; }
+
+@media (max-width: 760px) {
+  body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+  .contact-bar {
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    padding: 0 0 env(safe-area-inset-bottom);
+    border-width: 1px 0 0;
+    border-radius: 0;
+  }
+  .contact-bar__item {
+    align-content: center;
+    gap: 2px;
+    width: 100%;
+    height: 55px;
+    border-radius: 0;
+  }
+  .contact-bar__item + .contact-bar__item { border-left: 1px solid #d5b38140; }
+  .contact-bar__label {
+    position: static;
+    translate: none;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font-size: .72rem;
+    visibility: visible;
+  }
+}

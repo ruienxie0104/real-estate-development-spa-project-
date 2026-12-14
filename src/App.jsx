@@ -378,6 +378,35 @@ function Reservation() {
   );
 }
 
+const contactItems = [
+  { icon: "mail", label: "預約賞屋", href: "#reservation" },
+  { icon: "map", label: "地圖導航", href: "" },
+  { icon: "phone", label: "撥打電話", href: "" },
+  { icon: "facebook", label: "Facebook", href: "https://www.facebook.com/profile.php?id=61594538556893" },
+];
+
+function ContactBar() {
+  return (
+    <nav className="contact-bar" aria-label="聯絡資訊">
+      {contactItems.map(({ icon, label, href }) => {
+        const content = (
+          <>
+            <span className={`contact-bar__icon contact-bar__icon--${icon}`} aria-hidden="true">
+              {icon === "phone" ? "☎︎" : icon === "facebook" ? "f" : ""}
+            </span>
+            <span className="contact-bar__label">{label}</span>
+          </>
+        );
+        return href ? (
+          <a key={icon} className="contact-bar__item" href={href} aria-label={label}>{content}</a>
+        ) : (
+          <button key={icon} className="contact-bar__item" type="button" disabled aria-label={label}>{content}</button>
+        );
+      })}
+    </nav>
+  );
+}
+
 export function App() {
   const main = useRef(null);
   const progress = useRef(null);
@@ -400,6 +429,7 @@ export function App() {
         <MapSection />
         <Reservation />
       </main>
+      <ContactBar />
     </>
   );
 }
