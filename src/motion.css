@@ -1,7 +1,7 @@
 .reading-progress { display: none; }
 
 @keyframes rise-in {
-  from { opacity: .45; translate: 0 .85rem; }
+  from { opacity: .1; translate: 0 clamp(1.3rem, 3vw, 2.8rem); }
   to { opacity: 1; translate: 0 0; }
 }
 
@@ -11,7 +11,7 @@
 }
 
 @keyframes drift-into-room {
-  from { scale: 1.12; }
+  from { scale: 1.22; }
   to { scale: 1; }
 }
 
@@ -32,8 +32,24 @@
 }
 
 @keyframes open-photo {
-  from { opacity: .32; clip-path: inset(7% 66% 7% 0); }
-  to { opacity: 1; clip-path: inset(0); }
+  from { opacity: .2; clip-path: inset(0 100% 0 0); transform: scale(1.16); }
+  to { opacity: 1; clip-path: inset(0); transform: scale(1); }
+}
+
+@keyframes reveal-landscape {
+  from { clip-path: inset(0 0 28%); opacity: .55; }
+  to { clip-path: inset(0); opacity: 1; }
+}
+
+@keyframes oval-in {
+  from { opacity: 0; scale: .48; rotate: calc(var(--oval-angle) - 30deg); }
+  72% { scale: 1.07; }
+  to { opacity: 1; scale: 1; rotate: var(--oval-angle); }
+}
+
+@keyframes portrait-in {
+  from { opacity: 0; translate: var(--portrait-entry) 12%; }
+  to { opacity: 1; translate: 0 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -54,7 +70,7 @@
   .hero, .scene { overflow: hidden; }
   .hero .landscape {
     transform-origin: 63% 42%;
-    animation: drift-into-room 3.2s cubic-bezier(.22, .56, .23, 1) backwards;
+    animation: drift-into-room 2.6s cubic-bezier(.22, .56, .23, 1) backwards;
   }
   .hero::after, .reservation__submit::after {
     content: "";
@@ -66,7 +82,8 @@
   }
   .hero::after {
     z-index: 1;
-    animation: pass-light 3.4s ease-in-out .16s;
+    background: linear-gradient(110deg, transparent 25%, #ffebbf1a 39%, #ffe0a475 50%, #fae5c329 59%, transparent 72%);
+    animation: pass-light 2.4s ease-in-out .18s;
   }
   .hero__logo, .hero__copy-art, .hero__copy-mobile { z-index: 2; }
   .hero__logo { animation: open-title 1.45s var(--ease-reveal) .16s backwards; }
@@ -74,10 +91,13 @@
   .hero__copy-mobile p + p { animation-delay: .81s; }
 
   .scene > .landscape {
-    --scene-travel: clamp(5px, 1.55vw, 27px);
-    --scene-zoom: 1.096;
+    --scene-travel: clamp(8px, 3vw, 45px);
+    --scene-zoom: 1.16;
     scale: var(--scene-zoom);
     translate: 0 calc(var(--scene-offset, 0) * var(--scene-travel));
+  }
+  .scene.is-revealed > .landscape {
+    animation: reveal-landscape 1.15s var(--ease-reveal) backwards;
   }
   .scene--panorama > .landscape {
     --scene-travel: clamp(3px, .72vw, 13px);
@@ -97,6 +117,16 @@
   }
   .transit-route.is-revealed .transit-route__stop:nth-of-type(3) { animation-delay: .76s; }
   .transit-route.is-revealed .transit-route__stop:nth-of-type(4) { animation-delay: 1.31s; }
+
+  .profile__visual.is-revealed {
+    --portrait-entry: -18%;
+    animation: none;
+  }
+  .profile__intro--reverse .profile__visual.is-revealed { --portrait-entry: 18%; }
+  .profile__visual.is-revealed::before { animation: oval-in .95s var(--ease-reveal) backwards; }
+  .profile__visual.is-revealed .profile__portrait {
+    animation: portrait-in 1.05s var(--ease-reveal) .18s backwards;
+  }
 
   .gallery figure { overflow: hidden; }
   .gallery.is-revealed img { animation: open-photo 1.12s var(--ease-reveal) backwards; }

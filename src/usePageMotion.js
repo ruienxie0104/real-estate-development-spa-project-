@@ -5,7 +5,7 @@ const clampProgress = (value) => Math.max(0, Math.min(1, value));
 export function usePageMotion(main, progress) {
   useEffect(() => {
     const scenes = [...main.current.querySelectorAll("[data-scene]")];
-    const reveals = main.current.querySelectorAll("[data-reveal]");
+    const reveals = main.current.querySelectorAll("[data-reveal], [data-scene]");
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     let observer;
     let frame = 0;
