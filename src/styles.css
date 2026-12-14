@@ -660,6 +660,23 @@ dialog::backdrop { background: #17190fd9; }
 .contact-bar__icon--phone { font: 23px/1 Arial, sans-serif; }
 .contact-bar__icon--facebook { font: bold 24px/1 Arial, sans-serif; }
 
+@media (min-width: 761px) {
+  .contact-bar {
+    right: 10px;
+    bottom: 16px;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .contact-bar__item {
+    border-radius: 50%;
+    background: #38482cbd;
+  }
+  .contact-bar__item:disabled { color: var(--cream); }
+}
+
 @media (max-width: 760px) {
   body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
   .contact-bar {
