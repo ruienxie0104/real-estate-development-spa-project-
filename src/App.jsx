@@ -113,13 +113,7 @@ function Gallery({ works, builtInLabels = false }) {
 function Hero() {
   return (
     <header className="hero">
-      <div className="hero__texture">
-        <Landscape name="hero-texture" alt="" height={1082} priority />
-        <div className="hero__vortex" aria-hidden="true">
-          <Landscape name="hero-texture" alt="" height={1082} />
-          <Landscape name="hero-texture" alt="" height={1082} />
-        </div>
-      </div>
+      <Landscape name="hero-texture" alt="" height={1082} priority />
       <h1 className="hero__logo">
         <Art name="dunan-wordmark" alt="璞永敦安" eager />
       </h1>
