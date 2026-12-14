@@ -16,3 +16,4 @@ Behind each team portrait, use a separate gold ellipse matching the source artwo
 
 Use more visible motion beats across the opening, landscapes, portraits, and galleries while keeping the approved layout and existing artwork.
 Keep the opening image static in its original framing. Loop the warm light sweep every three seconds.
+Give the opening wordmark a pronounced entrance and stagger the copy with directional reveals. Settle the text into its original placement.
