@@ -21,6 +21,13 @@
   100% { opacity: 0; translate: 42% 0; }
 }
 
+@keyframes drift-canopy-light {
+  0%, 100% { opacity: 0; translate: -32% 2%; }
+  19% { opacity: .54; }
+  45% { opacity: .82; }
+  67% { opacity: 0; translate: 34% -3%; }
+}
+
 @keyframes extend-route {
   from { scale: 0 1; }
   to { scale: 1 1; }
@@ -82,8 +89,8 @@
   }
   .hero::after {
     z-index: 1;
-    background: linear-gradient(110deg, transparent 25%, #ffebbf1a 39%, #ffe0a475 50%, #fae5c329 59%, transparent 72%);
-    animation: pass-light 2.4s ease-in-out .18s;
+    background: radial-gradient(ellipse at 50% 27%, #ffe4b548 0%, #ffe4b522 31%, transparent 67%);
+    animation: drift-canopy-light 14s ease-in-out .75s infinite backwards;
   }
   .hero__logo, .hero__copy-art, .hero__copy-mobile { z-index: 2; }
   .hero__logo { animation: open-title 1.45s var(--ease-reveal) .16s backwards; }
