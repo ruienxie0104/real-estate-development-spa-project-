@@ -113,6 +113,20 @@ function Gallery({ works, builtInLabels = false }) {
 function Hero() {
   return (
     <header className="hero">
+      <svg className="hero__flow-filter" width="0" height="0" aria-hidden="true">
+        <defs>
+          <filter id="hero-texture-flow" x="-12%" y="-12%" width="124%" height="124%">
+            <feTurbulence type="fractalNoise" baseFrequency=".0035 .0048"
+              numOctaves="1" seed="7" result="texture-current" />
+            <feDisplacementMap in="SourceGraphic" in2="texture-current"
+              scale="0" xChannelSelector="R" yChannelSelector="G">
+              <animate attributeName="scale" values="0;78;20;-64;0" dur="13s"
+                repeatCount="indefinite" calcMode="spline"
+                keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1" />
+            </feDisplacementMap>
+          </filter>
+        </defs>
+      </svg>
       <Landscape name="hero-texture" alt="" height={1082} priority />
       <h1 className="hero__logo">
         <Art name="dunan-wordmark" alt="璞永敦安" eager />
