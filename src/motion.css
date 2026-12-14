@@ -1,5 +1,6 @@
 .reading-progress { display: none; }
-.hero__flow-filter { position: absolute; pointer-events: none; }
+.hero__texture { position: relative; height: 100%; }
+.hero__vortex { display: none; }
 
 @keyframes rise-in {
   from { opacity: .1; translate: 0 clamp(1.3rem, 3vw, 2.8rem); }
@@ -16,9 +17,14 @@
   to { scale: var(--hero-texture-scale); }
 }
 
-@keyframes flow-background {
-  from { transform: translate(-1.6%, .9%) rotate(-.95deg); }
-  to { transform: translate(1.8%, -.8%) rotate(.95deg); }
+@keyframes turn-vortex {
+  0% { transform: rotate(5deg); }
+  74%, 100% { transform: rotate(-10deg); }
+}
+
+@keyframes blend-vortex {
+  0%, 74%, 100% { opacity: 0; }
+  22%, 52% { opacity: .95; }
 }
 
 @keyframes pass-light {
@@ -79,14 +85,35 @@
   }
 
   .hero, .scene { overflow: hidden; }
-  .hero { --hero-texture-scale: 1.11; }
-  .hero .landscape {
+  .hero {
+    --hero-texture-scale: 1.08;
+    --vortex-x: 44%;
+    --vortex-y: 64%;
+  }
+  .hero__texture {
     scale: var(--hero-texture-scale);
-    transform-origin: 63% 42%;
-    filter: url(#hero-texture-flow);
+    transform-origin: var(--vortex-x) var(--vortex-y);
+    animation: drift-into-room 2.6s cubic-bezier(.22, .56, .23, 1) backwards;
+  }
+  .hero__vortex {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse 42% 52% at var(--vortex-x) var(--vortex-y),
+      #000 12%, #000d 44%, transparent 93%);
+  }
+  .hero__vortex .landscape {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform-origin: var(--vortex-x) var(--vortex-y);
     animation:
-      drift-into-room 2.6s cubic-bezier(.22, .56, .23, 1) backwards,
-      flow-background 7s ease-in-out -3.5s infinite alternate;
+      turn-vortex 8s linear -2.8s infinite,
+      blend-vortex 8s ease-in-out -2.8s infinite;
+  }
+  .hero__vortex .landscape + .landscape {
+    animation-delay: -6.8s;
   }
   .hero { isolation: isolate; }
   .hero::before, .hero::after, .reservation__submit::after {
@@ -179,7 +206,15 @@
 }
 
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-  .hero { --hero-texture-scale: 1.16; }
+  .hero {
+    --hero-texture-scale: 1.11;
+    /* Keep the pivot on the same image detail with the mobile cover crop. */
+    --vortex-x: calc(58% - clamp(6.96rem, 29.57vw, 9.69rem));
+  }
+  .hero__vortex {
+    mask-image: radial-gradient(ellipse 64% 47% at var(--vortex-x) var(--vortex-y),
+      #000 12%, #000d 44%, transparent 93%);
+  }
 }
 
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
