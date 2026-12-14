@@ -86,7 +86,7 @@
   .hero::after {
     z-index: 1;
     background: linear-gradient(110deg, transparent 25%, #ffebbf1a 39%, #ffe0a475 50%, #fae5c329 59%, transparent 72%);
-    animation: pass-light 3s ease-in-out .18s;
+    animation: pass-light 3s ease-in-out .18s infinite;
   }
   .hero__logo, .hero__copy-art, .hero__copy-mobile { z-index: 2; }
   .hero__logo { animation: unveil-wordmark 1.2s var(--ease-reveal) .18s backwards; }
