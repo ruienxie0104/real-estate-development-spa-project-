@@ -314,7 +314,7 @@ function Reservation() {
   }
 
   return (
-    <section id="reservation" className="reservation" aria-labelledby="reservation-heading">
+    <section id="reservation" className="reservation" aria-labelledby="reservation-heading" tabIndex={-1}>
       <div className="reservation__inner">
         <header className="reservation__heading" data-reveal="rise">
           <p className="reservation__eyebrow" lang="en">Contact information</p>
@@ -399,11 +399,25 @@ const contactIconPaths = {
   facebook: "M14.1 22v-9h3l.5-3.5h-3.5V7.3c0-1 .3-1.7 1.8-1.7h1.9V2.4c-.3-.1-1.5-.2-2.8-.2-2.8 0-4.7 1.7-4.7 4.8v2.5H7.2V13h3.1v9h3.8Z",
 };
 
+function scrollToReservation(event) {
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+  const reservation = document.getElementById("reservation");
+  if (!reservation) return;
+
+  event.preventDefault();
+  if (window.location.hash !== "#reservation") window.history.pushState(null, "", "#reservation");
+  reservation.focus({ preventScroll: true });
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  reservation.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth" });
+}
+
 function ContactBar() {
   return (
     <nav className="contact-bar" aria-label="聯絡資訊">
       {contactItems.map(({ icon, label, href }) => (
-        <a key={icon} className="contact-bar__item" href={href} aria-label={label}>
+        <a key={icon} className="contact-bar__item" href={href} aria-label={label}
+          onClick={href === "#reservation" ? scrollToReservation : undefined}>
           <svg className="contact-bar__icon" viewBox="0 0 24 24" aria-hidden="true">
             <path fillRule="evenodd" d={contactIconPaths[icon]} />
           </svg>
