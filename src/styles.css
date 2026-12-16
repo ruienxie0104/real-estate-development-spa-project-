@@ -338,7 +338,7 @@ dialog::backdrop { background: #17190fd9; }
 .map-dialog__image img { width: 100%; min-width: 650px; }
 
 .reservation {
-  padding: calc(248 * var(--u)) 0 calc(106 * var(--u));
+  padding: calc(248 * var(--u)) 0 calc(196 * var(--u));
   background: var(--olive) url("/assets/reservation-texture.webp") center / cover;
   color: var(--cream);
 }
@@ -462,6 +462,8 @@ dialog::backdrop { background: #17190fd9; }
   line-height: 2.05;
   letter-spacing: .08em;
 }
+.reservation__footer a { color: inherit; text-decoration: none; }
+.reservation__footer a:is(:hover, :focus-visible) { text-decoration: underline; }
 .terms-dialog { width: min(29rem, calc(100vw - 2rem)); padding: 1.45rem; }
 .terms-dialog h2 { font-size: 1.25rem; }
 .terms-dialog p { margin-block: .8rem 1.3rem; line-height: 1.7; }
@@ -604,8 +606,7 @@ dialog::backdrop { background: #17190fd9; }
   text-decoration: none;
   font: inherit;
 }
-.contact-bar__item:is(:hover, :focus-visible):not(:disabled) { background: #536036; }
-.contact-bar__item:disabled { color: #c9c6b5; cursor: default; }
+.contact-bar__item:is(:hover, :focus-visible) { background: #536036; }
 .contact-bar__label {
   position: absolute;
   right: calc(100% + 10px);
@@ -642,7 +643,6 @@ dialog::backdrop { background: #17190fd9; }
     box-shadow: 0 3px 12px #14210c42;
   }
   .contact-bar__icon { width: 31px; height: 31px; }
-  .contact-bar__item:disabled { color: var(--cream); }
 }
 
 @media (max-width: 760px) {

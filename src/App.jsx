@@ -3,6 +3,10 @@ import { reservationEndpoint, sendReservation } from "./reservation.js";
 import { usePageMotion } from "./usePageMotion.js";
 
 const asset = (name) => `${import.meta.env.BASE_URL}assets/${name}.webp`;
+const receptionAddress = "台北市大安區安和路二段171巷16號";
+const receptionMap = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(receptionAddress)}`;
+const reservationPhone = "2231-8888";
+const reservationDial = "tel:+886222318888";
 
 const artSizes = {
   "area-map": [1465, 1465],
@@ -360,9 +364,12 @@ function Reservation() {
           </div>
         </form>
         <footer className="reservation__footer">
-          <p>建照號碼：北市115建字第0132號</p>
+          <p>預約電話：<a href={reservationDial}>{reservationPhone}</a></p>
+          <p>接待會館：<a href={receptionMap}>{receptionAddress}</a></p>
+          <p>投資興建：璞永建設 璞園團隊 璞慶建設</p>
+          <p>建築銷售：璞信廣告</p>
+          <p>建照號碼：115建字第0132號</p>
           <p>不動產經紀人：蘇容萱（115）桃市經字第002158號</p>
-          <p>銷售公司：璞信廣告</p>
         </footer>
       </div>
       <dialog className="terms-dialog" ref={terms} aria-labelledby="terms-heading">
@@ -380,8 +387,8 @@ function Reservation() {
 
 const contactItems = [
   { icon: "mail", label: "預約賞屋", href: "#reservation" },
-  { icon: "map", label: "地圖導航", href: "" },
-  { icon: "phone", label: "撥打電話", href: "" },
+  { icon: "map", label: "地圖導航", href: receptionMap },
+  { icon: "phone", label: "撥打電話", href: reservationDial },
   { icon: "facebook", label: "Facebook", href: "https://www.facebook.com/profile.php?id=61594538556893" },
 ];
 
@@ -395,21 +402,14 @@ const contactIconPaths = {
 function ContactBar() {
   return (
     <nav className="contact-bar" aria-label="聯絡資訊">
-      {contactItems.map(({ icon, label, href }) => {
-        const content = (
-          <>
-            <svg className="contact-bar__icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path fillRule="evenodd" d={contactIconPaths[icon]} />
-            </svg>
-            <span className="contact-bar__label">{label}</span>
-          </>
-        );
-        return href ? (
-          <a key={icon} className="contact-bar__item" href={href} aria-label={label}>{content}</a>
-        ) : (
-          <button key={icon} className="contact-bar__item" type="button" disabled aria-label={label}>{content}</button>
-        );
-      })}
+      {contactItems.map(({ icon, label, href }) => (
+        <a key={icon} className="contact-bar__item" href={href} aria-label={label}>
+          <svg className="contact-bar__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fillRule="evenodd" d={contactIconPaths[icon]} />
+          </svg>
+          <span className="contact-bar__label">{label}</span>
+        </a>
+      ))}
     </nav>
   );
 }
