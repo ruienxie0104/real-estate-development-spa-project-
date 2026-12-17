@@ -1,3 +1,4 @@
+:root { --motion-time: 1.35; }
 .reading-progress { display: none; }
 
 @keyframes rise-in {
@@ -94,13 +95,13 @@
     z-index: 1;
     background: linear-gradient(110deg, transparent 25%, #ffebbf1a 39%, #ffe0a475 50%, #fae5c329 59%, transparent 72%);
   }
-  .hero[data-motion-ready]::after { animation: pass-light 4.5s ease-in-out .22s infinite; }
+  .hero[data-motion-ready]::after { animation: pass-light calc(4.5s * var(--motion-time)) ease-in-out calc(.22s * var(--motion-time)) infinite; }
   .hero__logo, .hero__copy-art, .hero__copy-mobile { z-index: 2; }
-  .hero[data-motion-ready] .hero__logo { animation: unveil-wordmark 1.7s var(--ease-reveal) .24s backwards; }
-  .hero[data-motion-ready] .hero__copy-mobile p { animation: unveil-copy 1.4s var(--ease-reveal) .85s backwards; }
+  .hero[data-motion-ready] .hero__logo { animation: unveil-wordmark calc(1.7s * var(--motion-time)) var(--ease-reveal) calc(.24s * var(--motion-time)) backwards; }
+  .hero[data-motion-ready] .hero__copy-mobile p { animation: unveil-copy calc(1.4s * var(--motion-time)) var(--ease-reveal) calc(.85s * var(--motion-time)) backwards; }
   .hero[data-motion-ready] .hero__copy-mobile p + p {
     animation-name: unveil-copy-from-right;
-    animation-delay: 1.4s;
+    animation-delay: calc(1.4s * var(--motion-time));
   }
 
   .scene > .landscape {
@@ -110,70 +111,70 @@
     translate: 0 calc(var(--scene-offset, 0) * var(--scene-travel));
   }
   .scene.is-revealed > .landscape {
-    animation: reveal-landscape 1.15s var(--ease-reveal) backwards;
+    animation: reveal-landscape calc(1.15s * var(--motion-time)) var(--ease-reveal) backwards;
   }
   .scene--panorama > .landscape {
     --scene-travel: clamp(3px, .72vw, 13px);
     --scene-zoom: 1.048;
   }
 
-  [data-reveal="rise"].is-revealed { animation: rise-in .92s var(--ease-reveal) backwards; }
+  [data-reveal="rise"].is-revealed { animation: rise-in calc(.92s * var(--motion-time)) var(--ease-reveal) backwards; }
   :is(h2, h3)[data-reveal="rise"].is-revealed {
-    animation: unveil-copy 1s var(--ease-reveal) backwards;
+    animation: unveil-copy calc(1s * var(--motion-time)) var(--ease-reveal) backwards;
   }
-  .plaque__sign.is-revealed { animation: open-title 1.25s var(--ease-reveal) backwards; }
-  .plaque__sign.is-revealed .plaque__title { animation: unveil-copy .9s var(--ease-reveal) .18s backwards; }
-  .plaque__sign.is-revealed .plaque__subtitle { animation: unveil-copy .9s var(--ease-reveal) .38s backwards; }
+  .plaque__sign.is-revealed { animation: open-title calc(1.25s * var(--motion-time)) var(--ease-reveal) backwards; }
+  .plaque__sign.is-revealed .plaque__title { animation: unveil-copy calc(.9s * var(--motion-time)) var(--ease-reveal) calc(.18s * var(--motion-time)) backwards; }
+  .plaque__sign.is-revealed .plaque__subtitle { animation: unveil-copy calc(.9s * var(--motion-time)) var(--ease-reveal) calc(.38s * var(--motion-time)) backwards; }
 
   .transit-route.is-revealed .transit-route__rail {
     transform-origin: left;
-    animation: extend-route 1.55s linear backwards;
+    animation: extend-route calc(1.55s * var(--motion-time)) linear backwards;
   }
   .transit-route.is-revealed .transit-route__stop {
     transform-origin: 50% 40.54%;
-    animation: arrive-stop .62s var(--ease-reveal) .24s backwards;
+    animation: arrive-stop calc(.62s * var(--motion-time)) var(--ease-reveal) calc(.24s * var(--motion-time)) backwards;
   }
-  .transit-route.is-revealed .transit-route__stop:nth-of-type(3) { animation-delay: .76s; }
-  .transit-route.is-revealed .transit-route__stop:nth-of-type(4) { animation-delay: 1.31s; }
+  .transit-route.is-revealed .transit-route__stop:nth-of-type(3) { animation-delay: calc(.76s * var(--motion-time)); }
+  .transit-route.is-revealed .transit-route__stop:nth-of-type(4) { animation-delay: calc(1.31s * var(--motion-time)); }
 
   .profile__visual.is-revealed {
     --portrait-entry: -18%;
     animation: none;
   }
   .profile__intro--reverse .profile__visual.is-revealed { --portrait-entry: 18%; }
-  .profile__visual.is-revealed::before { animation: oval-in .95s var(--ease-reveal) backwards; }
+  .profile__visual.is-revealed::before { animation: oval-in calc(.95s * var(--motion-time)) var(--ease-reveal) backwards; }
   .profile__visual.is-revealed .profile__portrait {
-    animation: portrait-in 1.05s var(--ease-reveal) .18s backwards;
+    animation: portrait-in calc(1.05s * var(--motion-time)) var(--ease-reveal) calc(.18s * var(--motion-time)) backwards;
   }
 
   .gallery figure { overflow: hidden; }
-  .gallery.is-revealed img { animation: open-photo 1.12s var(--ease-reveal) backwards; }
-  .gallery.is-revealed figure:nth-child(2) img { animation-delay: .17s; }
-  .gallery.is-revealed figure:nth-child(3) img { animation-delay: .34s; }
+  .gallery.is-revealed img { animation: open-photo calc(1.12s * var(--motion-time)) var(--ease-reveal) backwards; }
+  .gallery.is-revealed figure:nth-child(2) img { animation-delay: calc(.17s * var(--motion-time)); }
+  .gallery.is-revealed figure:nth-child(3) img { animation-delay: calc(.34s * var(--motion-time)); }
 
-  dialog[open] { animation: rise-in .26s ease-out backwards; }
+  dialog[open] { animation: rise-in calc(.26s * var(--motion-time)) ease-out backwards; }
   .reservation__submit {
     position: relative;
     overflow: hidden;
-    transition: filter .25s ease, translate .25s ease;
+    transition: filter calc(.25s * var(--motion-time)) ease, translate calc(.25s * var(--motion-time)) ease;
   }
   .reservation__submit:is(:hover, :focus-visible) { translate: 0 -.15rem; }
   .reservation__action.is-revealed .reservation__submit::after {
     background: linear-gradient(112deg, transparent 18%, #fff0cb9e 50%, transparent 79%);
-    animation: pass-light 1.65s ease-in-out .22s;
+    animation: pass-light calc(1.65s * var(--motion-time)) ease-in-out calc(.22s * var(--motion-time));
   }
 }
 
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
-  .hero[data-motion-ready] .hero__copy-art { animation: unveil-copy 1.85s var(--ease-reveal) .9s backwards; }
+  .hero[data-motion-ready] .hero__copy-art { animation: unveil-copy calc(1.85s * var(--motion-time)) var(--ease-reveal) calc(.9s * var(--motion-time)) backwards; }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .gallery img {
     transform-origin: center bottom;
-    transition: scale .7s var(--ease-reveal);
+    transition: scale calc(.7s * var(--motion-time)) var(--ease-reveal);
   }
   .gallery figure:hover img { scale: 1.045; }
-  .map__trigger { transition: box-shadow .3s ease; }
+  .map__trigger { transition: box-shadow calc(.3s * var(--motion-time)) ease; }
   .map__trigger:hover { box-shadow: 0 .7rem 1.8rem #14180855; }
 }

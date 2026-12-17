@@ -15,5 +15,7 @@ Use transparent team portraits. Alternate portrait placement left, right, left o
 Behind each team portrait, use a separate gold ellipse matching the source artwork on desktop and mobile. On mobile, align each portrait with its heading and separate the full-width biography with a thin divider.
 
 Use more visible motion beats across the opening, landscapes, portraits, and galleries while keeping the approved layout and existing artwork.
-Keep the opening image static in its original framing. Start the opening animations after the visible artwork decodes and loop the warm light sweep every 4.5 seconds.
+Keep the opening image static in its original framing. Start the opening animations after the visible artwork decodes and loop the warm light sweep at the shared animation pace.
 Give the opening wordmark a pronounced entrance and stagger the copy with directional reveals. Settle the text into its original placement.
+
+Use the shared motion time multiplier for timed animations, transitions, and staggered delays.
