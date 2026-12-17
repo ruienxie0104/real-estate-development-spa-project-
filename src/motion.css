@@ -93,14 +93,14 @@
   .hero::after {
     z-index: 1;
     background: linear-gradient(110deg, transparent 25%, #ffebbf1a 39%, #ffe0a475 50%, #fae5c329 59%, transparent 72%);
-    animation: pass-light 3s ease-in-out .18s infinite;
   }
+  .hero[data-motion-ready]::after { animation: pass-light 4.5s ease-in-out .22s infinite; }
   .hero__logo, .hero__copy-art, .hero__copy-mobile { z-index: 2; }
-  .hero__logo { animation: unveil-wordmark 1.2s var(--ease-reveal) .18s backwards; }
-  .hero__copy-mobile p { animation: unveil-copy .95s var(--ease-reveal) .68s backwards; }
-  .hero__copy-mobile p + p {
+  .hero[data-motion-ready] .hero__logo { animation: unveil-wordmark 1.7s var(--ease-reveal) .24s backwards; }
+  .hero[data-motion-ready] .hero__copy-mobile p { animation: unveil-copy 1.4s var(--ease-reveal) .85s backwards; }
+  .hero[data-motion-ready] .hero__copy-mobile p + p {
     animation-name: unveil-copy-from-right;
-    animation-delay: 1.16s;
+    animation-delay: 1.4s;
   }
 
   .scene > .landscape {
@@ -165,7 +165,7 @@
 }
 
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
-  .hero__copy-art { animation: unveil-copy 1.3s var(--ease-reveal) .72s backwards; }
+  .hero[data-motion-ready] .hero__copy-art { animation: unveil-copy 1.85s var(--ease-reveal) .9s backwards; }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

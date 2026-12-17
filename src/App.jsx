@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { reservationEndpoint, sendReservation } from "./reservation.js";
 import { usePageMotion } from "./usePageMotion.js";
 
@@ -115,8 +115,24 @@ function Gallery({ works, builtInLabels = false }) {
 }
 
 function Hero() {
+  const hero = useRef(null);
+  const [motionReady, setMotionReady] = useState(false);
+
+  useEffect(() => {
+    if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+
+    const isMobile = window.matchMedia("(max-width: 760px)").matches;
+    const images = [...hero.current.querySelectorAll("img")]
+      .filter((image) => !isMobile || !image.classList.contains("hero__copy-art"));
+    let active = true;
+    Promise.allSettled(images.map((image) => image.decode())).then((results) => {
+      if (active && results.every(({ status }) => status === "fulfilled")) setMotionReady(true);
+    });
+    return () => { active = false; };
+  }, []);
+
   return (
-    <header className="hero">
+    <header className="hero" ref={hero} data-motion-ready={motionReady ? "" : undefined}>
       <Landscape name="hero-texture" alt="" height={1082} priority />
       <h1 className="hero__logo">
         <Art name="dunan-wordmark" alt="璞永敦安" eager />
