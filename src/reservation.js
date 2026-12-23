@@ -1,16 +1,17 @@
 export const reservationEndpoint = import.meta.env.VITE_RESERVATION_ENDPOINT?.trim() ?? "";
 
 export async function sendReservation(fields, requestId) {
-  const url = new URL(reservationEndpoint);
+  const url = new URL(reservationEndpoint, window.location.origin);
+  const isCompanyApi = url.origin === window.location.origin && url.pathname === "/api/reservations";
   const isAppsScript = url.origin === "https://script.google.com" &&
     /^\/macros\/s\/[\w-]+\/exec$/.test(url.pathname);
   const isLocalPreview = import.meta.env.DEV && url.hostname === "127.0.0.1";
-  if (!isAppsScript && !isLocalPreview) throw new Error("Unrecognized reservation endpoint");
+  if (!isCompanyApi && !isAppsScript && !isLocalPreview) throw new Error("Unrecognized reservation endpoint");
 
   const body = new URLSearchParams(fields);
   body.set("requestId", requestId);
   const abort = new AbortController();
-  const timeout = setTimeout(() => abort.abort(), 20000);
+  const timeout = setTimeout(() => abort.abort(), isCompanyApi ? 35000 : 20000);
   try {
     const response = await fetch(url, {
       method: "POST",

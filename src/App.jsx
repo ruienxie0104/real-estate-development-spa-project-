@@ -318,6 +318,8 @@ function Reservation() {
         setNotice("請確認姓名、手機號碼及同意欄位後再次送出。");
       } else if (result.code === "busy") {
         setNotice("預約收件暫時忙碌，請稍後再次送出。您填寫的資料仍保留在表單。");
+      } else if (result.code === "unknown") {
+        setNotice("目前無法確認預約是否送達。您填寫的資料仍保留，請先聯絡建案窗口確認。");
       } else {
         setNotice("預約暫時無法送出。您填寫的資料仍保留在表單，請稍後重試。");
       }

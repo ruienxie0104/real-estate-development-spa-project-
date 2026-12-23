@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test:sites": "node --test tests/sites-worker.test.mjs",
     "build:pages": "vite build",
-    "test:reservation": "node --test tests/reservation-mail.test.mjs"
+    "test:reservation": "node --test tests/reservation-mail.test.mjs tests/company-mail.test.mjs",
+    "start:company": "node reservation-mail/company-server.mjs"
   },
   "dependencies": {
     "react": "19.2.0",
